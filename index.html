@@ -27,6 +27,7 @@ button:disabled{opacity:1;color:#b4bfca;background:#2f3842!important}#panel .clo
 #arcd{position:fixed;inset:0;background:#0a0818;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none}#arcT{font-weight:700;font-size:18px;color:#ffd54a}#ac{width:min(94vw,calc((100vh - 120px)*.727));aspect-ratio:320/440;border:3px solid #7a3cff;border-radius:12px;touch-action:none;position:static;inset:auto;height:auto}#arcQ{border:0;border-radius:10px;padding:11px 26px;background:#7a2b2b;color:#fff;font-size:15px;font-weight:700}
 #fite{position:fixed;inset:0;background:#160d09;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;overflow:auto}#fc{position:static;inset:auto;width:min(100%,480px,calc((100vh - 330px)*1.44));min-width:210px;height:auto;aspect-ratio:360/250;border:3px solid #7a4b2c;border-radius:12px;flex-shrink:0}#fl{font-size:14px;font-weight:700;text-align:center;min-height:19px}#fn{font-size:13px;color:#ffd54a;min-height:17px;text-align:center}#fg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:480px}#fg button{border:0;border-radius:10px;background:#3b4654;color:#fff;padding:7px 4px;font-size:13px;line-height:1.25;min-height:58px}#fg b,#fg i,#fg span{display:block;font-style:normal}#fg i{color:#ffd54a;font-size:11px}#fg span{color:#cdd6df;font-size:11px}#fg button:disabled *{color:#8b96a3}#fq{border:0;border-radius:10px;padding:10px 26px;background:#7a2b2b;color:#fff;font-size:14px;font-weight:700}
 .cd{display:inline-block;background:#fff;color:#111;border-radius:6px;padding:7px 6px;min-width:36px;margin:2px;font-weight:700;font-size:18px;text-align:center}.cd.rd{color:#c62828}.cd.bk{background:#3f51b5;color:#fff}.crd{display:flex;justify-content:center;gap:22px;font-size:12px;color:#cdd6df}.crd .nx{opacity:.7}#modal .row.stk button{font-size:14px;padding:8px 2px;min-height:190px;vertical-align:top;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}.stk b{font-size:20px;color:#ffd54a}.stk .cd{font-size:14px;padding:3px 4px;min-width:32px}.tbl p{margin:8px 0 2px}
+#upd{position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:28;display:none;border:2px solid #9f9;border-radius:12px;background:#2e7d32;color:#fff;padding:12px 18px;font-size:15px;font-weight:700;white-space:nowrap}
 #snd #bG{background:#1565c0}
 #bikeBtn{position:fixed;right:18px;bottom:196px;padding:12px 14px;border-radius:12px;border:0;color:#fff;background:#8e4bb8;font-size:14px;font-weight:700;z-index:5;display:none}
 .row{display:flex;gap:8px}#modal .row button{flex:1;font-size:24px;padding:16px 0;color:#fff}#big{font-size:64px;line-height:1.1}
@@ -38,7 +39,7 @@ button:disabled{opacity:1;color:#b4bfca;background:#2f3842!important}#panel .clo
 <div id="snd"><button id="bS"></button><button id="bM"></button><button id="bG">Menu</button></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="act"></button><button id="carBtn"></button><button id="bikeBtn"></button>
-<div id="arcd"><div id="arcT"></div><canvas id="ac" width="640" height="880"></canvas><button id="arcQ">Stop playing</button></div><div id="fite"><canvas id="fc" width="720" height="500"></canvas><div id="fl"></div><div id="fn"></div><div id="fg"></div><button id="fq">Give up</button></div><div id="panel"></div><div id="toast"></div><div id="modal"><div id="mbox"></div></div>
+<div id="arcd"><div id="arcT"></div><canvas id="ac" width="640" height="880"></canvas><button id="arcQ">Stop playing</button></div><div id="fite"><canvas id="fc" width="720" height="500"></canvas><div id="fl"></div><div id="fn"></div><div id="fg"></div><button id="fq">Give up</button></div><button id="upd">Update ready. Tap to get it</button><div id="panel"></div><div id="toast"></div><div id="modal"><div id="mbox"></div></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),c=cv.getContext('2d'),W=2000,H=1700,R=Math.random,TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(R()*a.length)];
@@ -466,11 +467,12 @@ const INTRO='Welcome to Blotsworth. Walk with the joystick. Go up to a door and 
 function fresh(o){S=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});room=null;an=null;goto_=null;near=null;prev=null;morning=[];cop=null;copT=4;fade=0;dist=0;pp.x=S.x+26;pp.y=S.y;S.intro=S.v5=S.v10=S.v11=true;closeP();save();hud()}
 function newGame(){try{localStorage.setItem('stickold',JSON.stringify(S))}catch(e){}fresh();modal('Sticks to Riches',INTRO,[['Play']])}
 const oldGame=()=>{try{return JSON.parse(localStorage.getItem('stickold'))}catch(e){return null}};
-function menu(){if(busy())return;const q=oldGame();panel('Sticks to Riches',`Day ${S.day}. Your game saves by itself. © 2026 Faulty1212. All rights reserved.`,()=>[
+const VER='11.1';
+function menu(){if(busy())return;const q=oldGame();panel('Sticks to Riches',`Version ${VER}. Day ${S.day}. Your game saves by itself. © 2026 Faulty1212. All rights reserved.`,()=>[
  opt('Start a new game',()=>{closeP();modal('Start a new game?',`This starts again from day 1. Your day ${S.day} game is kept as a backup you can bring back from this menu${q?', replacing the older backup':''}.`,[['Yes, start again',newGame],['No, keep playing']])}),
  ...(q?[opt(`Bring back my old game (day ${q.day})`,()=>{closeP();modal('Swap games?',`You will go back to day ${q.day}. The game you are playing now becomes the backup.`,[['Yes, swap',()=>{localStorage.setItem('stickold',JSON.stringify(S));fresh(q);return 'Welcome back to day '+S.day}],['No']])})]:[]),
  opt('How to play',()=>{closeP();modal('How to play',INTRO,[['Got it']])}),
- opt('Privacy policy',()=>{save();location.href='privacy.html'})])}
+ opt('Check for updates',()=>{checkUpd(true)}),opt('Privacy policy',()=>{save();location.href='privacy.html'})])}
 $('bG').onclick=menu;
 /* ---------- input ---------- */
 let jx=0,jy=0,jid=null;const joy=$('joy'),kn=$('knob'),keys={};
@@ -623,6 +625,10 @@ function loop(n){const dt=clamp((n-last)/1000,0,.05);last=n;update(dt);draw();re
 hud();const NEW='New in v5: ride buses, buy a bike, make friends, adopt a pet, dress up, furnish your home, run a business and fight a real election. Be home before 02:00.';if(S.intro&&!S.v5)modal('Welcome back',NEW,[['Play']]);else if(S.intro&&!S.v11)modal('What is new',"New at the pub: proper 9-ball pool, a card table, and turn-based fights on the Fight Night board. Beat six fighters and learn new moves from them or from Coach Dent at the gym. Your stats decide what you can learn.",[['Play']]);if(!S.intro){S.intro=true;modal('Sticks to Riches',INTRO,[['Play']])}S.v5=S.v10=S.v11=true;
 /* Android back button */
 try{history.pushState(1,'');addEventListener('popstate',()=>{let used=true;if(AG)AG.quit();else if($('panel').style.display=='block')closeP();else if(modalOpen()||an);else if(room)leave();else{used=false;toast('Press back again to exit')}if(used)history.pushState(1,'');else setTimeout(()=>history.pushState(1,''),2500)})}catch(e){}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+/* look for a newer version when the game opens, comes back to the front, and every 5 minutes */
+let updT=0;async function checkUpd(ask){if(!ask&&Date.now()-updT<20000)return;updT=Date.now();try{const q=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;const v=(await q.json()).v;if(v!=VER){$('upd').style.display='block';if(ask)toast('Version '+v+' is ready.')}else if(ask)toast('You have the newest version.')}catch(e){if(ask)toast('Could not check. Are you online?')}}
+$('upd').onclick=async()=>{save();$('upd').textContent='Updating...';try{await fetch('./',{cache:'reload'})}catch(e){}location.reload()};
+checkUpd();setInterval(checkUpd,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});addEventListener('online',()=>checkUpd());
 requestAnimationFrame(loop);
 </script></body></html>
