@@ -1,4 +1,4 @@
-const C='sticks-to-riches-5',F=['./','index.html','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='sticks-to-riches-6',F=['./','index.html','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 /* versions 1 to 4 had no update button, so reload those pages once */
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const k=(await caches.keys()).filter(n=>n.startsWith('sticks-to-riches-')&&n!==C),old=k.some(n=>/-[1-4]$/.test(n));await Promise.all(k.map(n=>caches.delete(n)));await self.clients.claim();if(old)for(const w of await self.clients.matchAll({type:'window'}))w.navigate(w.url).catch(()=>{})})()));
