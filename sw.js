@@ -1,4 +1,4 @@
-const C='sticks-to-riches-1',F=['./','index.html','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='sticks-to-riches-2',F=['./','index.html','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('sticks-to-riches-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 /* newest version when online, saved copy when offline */

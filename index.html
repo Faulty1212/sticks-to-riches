@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- © 2026 Faulty1212. All rights reserved. Do not copy or redistribute. -->
 <title>Sticks to Riches</title>
 <meta name="description" content="A stickman life game. Work, study, make friends and become Mayor.">
 <meta name="theme-color" content="#12161b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -305,7 +306,7 @@ const INTRO='Welcome to Blotsworth. Walk with the joystick. Go up to a door and 
 function fresh(o){S=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});room=null;an=null;goto_=null;near=null;prev=null;morning=[];fade=0;dist=0;pp.x=S.x+26;pp.y=S.y;S.intro=S.v5=true;closeP();save();hud()}
 function newGame(){try{localStorage.setItem('stickold',JSON.stringify(S))}catch(e){}fresh();modal('Sticks to Riches',INTRO,[['Play']])}
 const oldGame=()=>{try{return JSON.parse(localStorage.getItem('stickold'))}catch(e){return null}};
-function menu(){if(busy())return;const q=oldGame();panel('Sticks to Riches',`Day ${S.day}. Your game saves by itself.`,()=>[
+function menu(){if(busy())return;const q=oldGame();panel('Sticks to Riches',`Day ${S.day}. Your game saves by itself. © 2026 Faulty1212. All rights reserved.`,()=>[
  opt('Start a new game',()=>{closeP();modal('Start a new game?',`This starts again from day 1. Your day ${S.day} game is kept as a backup you can bring back from this menu${q?', replacing the older backup':''}.`,[['Yes, start again',newGame],['No, keep playing']])}),
  ...(q?[opt(`Bring back my old game (day ${q.day})`,()=>{closeP();modal('Swap games?',`You will go back to day ${q.day}. The game you are playing now becomes the backup.`,[['Yes, swap',()=>{localStorage.setItem('stickold',JSON.stringify(S));fresh(q);return 'Welcome back to day '+S.day}],['No']])})]:[]),
  opt('How to play',()=>{closeP();modal('How to play',INTRO,[['Got it']])}),
